@@ -178,15 +178,23 @@ One fresh independent read-only review covered the final diff for the three loca
 
 Findings and dispositions:
 
-- Workflow automation remains in Olympus because Elysium inherits Olympus; this is an explicit open tier-hierarchy question, not silently changed.
+- Workflow automation is now Elysium-only while Elysium remains the higher tier and keeps the "Everything in Olympus" inheritance wording; the explicit tier decision resolved the prior ambiguity.
 - Odoo Standard is the only comparison competitor because it is the only cited published price; QuickBooks and Zoho comparison rows/source links were removed.
-- Payroll is removed from Olympus and the 14-day trial FAQ, shown as Coming soon in Elysium/module coverage, and retained only in the separately requested ERP/homepage/module-list mentions.
+- Payroll is removed from Olympus and the 14-day trial FAQ, shown as included in Elysium/module coverage in all locales, and retained only in the separately requested ERP/homepage/module-list mentions.
 - Onboarding and Excel/QuickBooks/Odoo migration are quoted on every plan in en/ar/fr; annual “two months free” remains only the billing discount.
 - SiteHeader Products closes on outside pointer/touch, Escape, focus-out, and selection for desktop/mobile; localized labels and aria-expanded/controls remain intact.
 - The favicon ICO contains 16/32/48 entries; 32px and 180px PNGs use the supplied official icon with a white rounded backing; unfaithful SVG metadata/file was removed.
 
 Final evidence: `build-final.log`, `lint-final.log`, `translations-final.log`, `ux-proof.log`, `product-menu-red-first.log`, `free-wording-scan-final.txt`, the plans locale screenshots, and favicon before/after captures. All final lanes passed.
 
+## Final tier-content correction
+
+The latest product decision removes the Payroll Coming soon marker: Elysium cards, module coverage, and derived JSON-LD now show Payroll as included in en/ar/fr; Olympus and the trial FAQ remain excluded. Workflow automation remains an included Elysium-only addition.
+
 ## Final navigation follow-up
 
 The follow-up review of the working-tree diff found one important Products-menu edge case: the document pointer handler could close `mobileOpen` on a hamburger pointerdown, then the button click could toggle the mobile menu back open. The final fix exempts `.menu-button` from outside dismissal and clears `openMenu` in the hamburger click handler (`components/SiteHeader.tsx`). The final local Playwright proof covers desktop and mobile Products dismissal by outside pointer, Escape, focus-out, item selection, and hamburger interaction in English, Arabic, and French. No remaining findings were reported after the targeted recheck.
+
+## Tier correction recheck
+
+A fresh independent read-only review checked the latest working-tree diff. No findings were reported: Payroll is included only in Elysium, has no localized Coming soon marker, remains out of Olympus and all trial FAQs, and Workflow automation remains an Elysium-only included feature. The reviewer also confirmed that the cards, module matrix, and derived JSON-LD consume the corrected centralized data.
