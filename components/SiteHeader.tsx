@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type FocusEvent } from "react";
 import { usePathname } from "next/navigation";
 import { localizedPath } from "../lib/site";
 import { translations, type Locale } from "../lib/content";
@@ -38,6 +38,21 @@ export function SiteHeader({ locale = "en" }: { locale?: string }) {
     document.addEventListener("keydown", closeOnEscape);
     return () => document.removeEventListener("keydown", closeOnEscape);
   }, [mobileOpen, openMenu]);
+  useEffect(() => {
+    const closeOnPointerDown = (event: PointerEvent) => {
+      const target = event.target as Element | null;
+      if (target?.closest(".menu-button")) return;
+      if (!target?.closest(".nav-dropdown-wrap, .language-control, .mobile-nav, .mobile-nav-group")) {
+        setOpenMenu(null);
+        setMobileOpen(false);
+      }
+    };
+    document.addEventListener("pointerdown", closeOnPointerDown);
+    return () => document.removeEventListener("pointerdown", closeOnPointerDown);
+  }, []);
+  const closeOnFocusOut = (event: FocusEvent<HTMLElement>) => {
+    if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setOpenMenu(null);
+  };
   const toggleMenu = (menu: Exclude<MenuName, null>) => {
     setOpenMenu((current) => current === menu ? null : menu);
   };
@@ -51,7 +66,7 @@ export function SiteHeader({ locale = "en" }: { locale?: string }) {
         </span>
       </Link>
       <nav className="nav-links" aria-label={copy.mainNavigation}>
-        <div className="nav-dropdown-wrap">
+        <div className="nav-dropdown-wrap" onBlur={closeOnFocusOut}>
           <button ref={productButton} className="nav-menu-trigger" type="button" aria-expanded={openMenu === "products"} aria-controls="products-menu" aria-haspopup="true" onClick={() => toggleMenu("products")}>{copy.nav.products}<span aria-hidden="true">⌄</span></button>
           <div id="products-menu" className="nav-dropdown" hidden={openMenu !== "products"}>{menuLink("/erp/", copy.nav.erp)}{menuLink("/erp/field-service/", copy.nav.field)}{menuLink("/matchpulse/", copy.nav.match)}{menuLink("/solutions/agentic-ai/", copy.nav.agentic)}{menuLink("/solutions/custom-software/", copy.nav.custom)}</div>
         </div>
@@ -60,16 +75,16 @@ export function SiteHeader({ locale = "en" }: { locale?: string }) {
         <Link href={localizedPath(locale, "/contact/")}>{copy.nav.contact}</Link>
       </nav>
       <div className="nav-actions">
-        <div className="language-control">
+        <div className="language-control" onBlur={closeOnFocusOut}>
           <button ref={languageButton} className="language-trigger" type="button" aria-expanded={openMenu === "language"} aria-controls="language-menu" aria-label={`${copy.languageSwitcher}: ${currentLocale.toUpperCase()}`} onClick={() => toggleMenu("language")}><span aria-hidden="true">◎</span> {currentLocale.toUpperCase()}</button>
           <div id="language-menu" className="language-menu" hidden={openMenu !== "language"}><Link href={switchPath("en")} aria-current={currentLocale === "en" ? "page" : undefined} onClick={closeMenus}>EN</Link><Link href={switchPath("ar")} aria-current={currentLocale === "ar" ? "page" : undefined} onClick={closeMenus}>{copy.languageNames[1]}</Link><Link href={switchPath("fr")} aria-current={currentLocale === "fr" ? "page" : undefined} onClick={closeMenus}>FR</Link></div>
         </div>
         <Link className="button button-primary compact header-talk" href={localizedPath(locale, "/contact/")} onClick={closeMenus}>{copy.ctaContact}</Link>
-        <button ref={menuButton} className="menu-button" type="button" aria-expanded={mobileOpen} aria-controls="mobile-menu" onClick={() => setMobileOpen((current) => !current)}><span className="sr-only">{copy.toggleNavigation}</span>☰</button>
+        <button ref={menuButton} className="menu-button" type="button" aria-expanded={mobileOpen} aria-controls="mobile-menu" onClick={() => { setOpenMenu(null); setMobileOpen((current) => !current); }}><span className="sr-only">{copy.toggleNavigation}</span>☰</button>
       </div>
     </div>
     {mobileOpen && <nav id="mobile-menu" className="mobile-nav shell" aria-label={copy.mobileNavigation}>
-      <div className="mobile-nav-group"><button className="nav-menu-trigger" type="button" aria-expanded={openMenu === "products"} aria-controls="mobile-products-menu" aria-haspopup="true" onClick={() => toggleMenu("products")}>{copy.nav.products}<span aria-hidden="true">⌄</span></button><div id="mobile-products-menu" className="mobile-subnav" hidden={openMenu !== "products"}>{menuLink("/erp/", copy.nav.erp)}{menuLink("/erp/field-service/", copy.nav.field)}{menuLink("/matchpulse/", copy.nav.match)}{menuLink("/solutions/agentic-ai/", copy.nav.agentic)}{menuLink("/solutions/custom-software/", copy.nav.custom)}</div></div>
+      <div className="mobile-nav-group" onBlur={closeOnFocusOut}><button className="nav-menu-trigger" type="button" aria-expanded={openMenu === "products"} aria-controls="mobile-products-menu" aria-haspopup="true" onClick={() => toggleMenu("products")}>{copy.nav.products}<span aria-hidden="true">⌄</span></button><div id="mobile-products-menu" className="mobile-subnav" hidden={openMenu !== "products"}>{menuLink("/erp/", copy.nav.erp)}{menuLink("/erp/field-service/", copy.nav.field)}{menuLink("/matchpulse/", copy.nav.match)}{menuLink("/solutions/agentic-ai/", copy.nav.agentic)}{menuLink("/solutions/custom-software/", copy.nav.custom)}</div></div>
       <Link href={localizedPath(locale, "/plans/")} onClick={closeMenus}>{copy.nav.plans}</Link><Link href={localizedPath(locale, "/about/")} onClick={closeMenus}>{copy.nav.about}</Link><Link href={localizedPath(locale, "/contact/")} onClick={closeMenus}>{copy.nav.contact}</Link>
       <div className="mobile-language-links"><Link href={switchPath("en")} aria-current={currentLocale === "en" ? "page" : undefined} onClick={closeMenus}>{copy.languageNames[0]}</Link><Link href={switchPath("ar")} aria-current={currentLocale === "ar" ? "page" : undefined} onClick={closeMenus}>{copy.languageNames[1]}</Link><Link href={switchPath("fr")} aria-current={currentLocale === "fr" ? "page" : undefined} onClick={closeMenus}>{copy.languageNames[2]}</Link></div>
       <Link className="button button-primary" href={localizedPath(locale, "/contact/")} onClick={closeMenus}>{copy.ctaContact}</Link>

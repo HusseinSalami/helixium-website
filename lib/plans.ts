@@ -23,7 +23,7 @@ export const plans = [
     audience: "Growing and multi-company teams",
     copy: "Add front-line workflows and automation as operations grow.",
     cta: "Start a trial or book a demo",
-    features: ["Everything in Pantheon", "POS", "Field service and repair orders", "Payroll", "Manufacturing", "Budgets", "Advanced reports", "Recurring transactions", "Notifications", "Workflow automation"]
+    features: ["Everything in Pantheon", "POS", "Field service and repair orders", "Manufacturing", "Budgets", "Advanced reports", "Recurring transactions", "Notifications", "Workflow automation"]
   },
   {
     key: "elysium" as const,
@@ -31,7 +31,7 @@ export const plans = [
     audience: "Enterprise",
     copy: "Shape the platform around complex ways of working and integrations.",
     cta: "Talk to us",
-    features: ["Everything in Olympus", "Customization", "Importer and configuration", "External integrations and APIs", "Advanced rules", "Advanced AI"]
+    features: ["Everything in Olympus", "Payroll (coming soon)", "Customization", "Importer and configuration", "External integrations and APIs", "Advanced rules", "Advanced AI"]
   }
 ] as const;
 
@@ -43,13 +43,13 @@ export const planFeatures = {
   },
   ar: {
     pantheon: ["المحاسبة", "الفوترة", "المخزون", "المشتريات", "أوامر البيع", "مطابقة الحسابات البنكية", "التقارير الأساسية", "ذكاء اصطناعي أساسي"],
-    olympus: ["كل ما في Pantheon", "نقاط البيع", "الخدمة الميدانية وأوامر الإصلاح", "الرواتب", "التصنيع", "الموازنات", "التقارير المتقدمة", "المعاملات المتكررة", "الإشعارات", "أتمتة سير العمل"],
-    elysium: ["كل ما في Olympus", "التخصيص", "الاستيراد والإعداد", "التكاملات الخارجية وواجهات API", "القواعد المتقدمة", "الذكاء الاصطناعي المتقدم"]
+    olympus: ["كل ما في Pantheon", "نقاط البيع", "الخدمة الميدانية وأوامر الإصلاح", "التصنيع", "الموازنات", "التقارير المتقدمة", "المعاملات المتكررة", "الإشعارات", "أتمتة سير العمل"],
+    elysium: ["كل ما في Olympus", "الرواتب (قريباً)", "التخصيص", "الاستيراد والإعداد", "التكاملات الخارجية وواجهات API", "القواعد المتقدمة", "الذكاء الاصطناعي المتقدم"]
   },
   fr: {
     pantheon: ["Comptabilité", "Facturation", "Stocks", "Achats", "Commandes de vente", "Rapprochement bancaire", "Rapports standards", "IA de base"],
-    olympus: ["Tout Pantheon", "Caisse", "Service terrain et ordres de réparation", "Paie", "Production", "Budgets financiers", "Rapports avancés", "Transactions récurrentes", "Alertes et notifications", "Automatisation des workflows"],
-    elysium: ["Tout Olympus", "Personnalisation", "Import et configuration", "Intégrations externes et API", "Règles avancées", "IA avancée"]
+    olympus: ["Tout Pantheon", "Caisse", "Service terrain et ordres de réparation", "Production", "Budgets financiers", "Rapports avancés", "Transactions récurrentes", "Alertes et notifications", "Automatisation des workflows"],
+    elysium: ["Tout Olympus", "Paie (bientôt)", "Personnalisation", "Import et configuration", "Intégrations externes et API", "Règles avancées", "IA avancée"]
   }
 } as const;
 
@@ -74,6 +74,7 @@ export const planDescriptions = {
 const included = { pantheon: "included", olympus: "included", elysium: "included" } as const;
 const olympusPlus = { pantheon: "not-included", olympus: "included", elysium: "included" } as const;
 const elysiumOnly = { pantheon: "not-included", olympus: "not-included", elysium: "included" } as const;
+const payrollComingSoon = { pantheon: "not-included", olympus: "not-included", elysium: "coming-soon" } as const;
 export const bundleRows: BundleRow[] = [
   { key: "accounting", label: "Accounting", plans: included },
   { key: "invoicing", label: "Invoicing", plans: included },
@@ -85,7 +86,7 @@ export const bundleRows: BundleRow[] = [
   { key: "basicAi", label: "Basic AI", plans: included },
   { key: "pos", label: "Point of sale", plans: olympusPlus },
   { key: "fieldService", label: "Field service and repair orders", plans: olympusPlus },
-  { key: "payroll", label: "Payroll", plans: olympusPlus },
+  { key: "payroll", label: "Payroll", plans: payrollComingSoon },
   { key: "manufacturing", label: "Manufacturing", plans: olympusPlus },
   { key: "budgets", label: "Budgets", plans: olympusPlus },
   { key: "advancedReports", label: "Advanced reports", plans: olympusPlus },
@@ -132,10 +133,10 @@ export const modulePlanMatrix = Object.fromEntries(
 ) as Record<string, Record<PlanKey, BundleStatus>>;
 
 export const planFaqs = [
-  { question: "What does the 14-day trial include?", answer: "The trial includes the full Olympus bundle for 14 days, including POS, field service and repair orders, payroll, manufacturing, budgets, advanced reports, recurring transactions, notifications, and workflow automation." },
+  { question: "What does the 14-day trial include?", answer: "The trial includes the full Olympus bundle for 14 days, including POS, field service and repair orders, manufacturing, budgets, advanced reports, recurring transactions, notifications, and workflow automation." },
   { question: "What happens when the trial ends?", answer: "We will help you choose the plan that fits your team. You can continue with a paid plan or talk with us about the next step before billing begins." },
   { question: "How does annual billing work?", answer: "Annual billing is priced at 10 months, so you receive two months free compared with paying monthly. Prices are tax-exclusive." },
-  { question: "How does onboarding work?", answer: "Annual plans include free onboarding and data migration from Excel, QuickBooks, or Odoo. For monthly plans, onboarding is quoted with your setup." },
+  { question: "How does onboarding work?", answer: "Onboarding and data migration from Excel, QuickBooks, or Odoo are available on every plan and quoted with your setup." },
   { question: "Can we switch plans?", answer: "Yes. Talk with us when your team or way of working changes and we will help you move to the right bundle." },
   { question: "Is on-premise deployment available?", answer: "Cloud or on-premise options can be discussed with the Helixium team. Contact us so we can understand your environment and requirements." },
   { question: "What about local tax and e-invoicing requirements?", answer: "Local e-invoicing integration is on our roadmap. Talk to us before you buy so we can discuss your market and requirements." }
@@ -144,19 +145,19 @@ export const planFaqs = [
 export const planFaqsByLocale = {
   en: planFaqs,
   ar: [
-    { question: "ماذا تشمل التجربة المجانية لمدة 14 يوماً؟", answer: "تشمل التجربة حزمة Olympus الكاملة لمدة 14 يوماً، بما في ذلك نقاط البيع والخدمة الميدانية وأوامر الإصلاح والرواتب والتصنيع والموازنات والتقارير المتقدمة والمعاملات المتكررة والإشعارات وأتمتة سير العمل." },
+    { question: "ماذا تشمل التجربة المجانية لمدة 14 يوماً؟", answer: "تشمل التجربة حزمة Olympus الكاملة لمدة 14 يوماً، بما في ذلك نقاط البيع والخدمة الميدانية وأوامر الإصلاح والتصنيع والموازنات والتقارير المتقدمة والمعاملات المتكررة والإشعارات وأتمتة سير العمل." },
     { question: "ماذا يحدث بعد انتهاء التجربة؟", answer: "سنساعدك في اختيار الخطة المناسبة لفريقك. يمكنك الاستمرار في خطة مدفوعة أو التحدث معنا عن الخطوة التالية قبل بدء الفوترة." },
     { question: "كيف تعمل الفوترة السنوية؟", answer: "تُسعّر الفوترة السنوية بما يعادل 10 أشهر، أي تحصل على شهرين مجاناً مقارنة بالدفع الشهري. الأسعار لا تشمل الضرائب." },
-    { question: "كيف يعمل الإعداد الأولي؟", answer: "تشمل الخطط السنوية إعداداً أولياً ونقل بيانات مجانياً من Excel أو QuickBooks أو Odoo. أما الخطط الشهرية فيُحدد إعدادها مع تجهيزك." },
+    { question: "كيف يعمل الإعداد الأولي؟", answer: "يتوفر الإعداد الأولي ونقل البيانات من Excel أو QuickBooks أو Odoo في جميع الخطط ويُحددان مع تجهيزك." },
     { question: "هل يمكننا تغيير الخطة؟", answer: "نعم. تواصل معنا عندما يتغير فريقك أو أسلوب عملك وسنساعدك في الانتقال إلى الحزمة المناسبة." },
     { question: "هل يتوفر النشر المحلي؟", answer: "يمكن مناقشة الخيارات السحابية أو المحلية مع فريق Helixium. تواصل معنا لفهم بيئتك ومتطلباتك." },
     { question: "ماذا عن الضرائب المحلية ومتطلبات الفوترة الإلكترونية؟", answer: "تكامل الفوترة الإلكترونية المحلية ضمن خارطة الطريق. تواصل معنا قبل الشراء لمناقشة السوق والمتطلبات." }
   ],
   fr: [
-    { question: "Que comprend l'essai de 14 jours ?", answer: "L'essai comprend toute l'offre Olympus pendant 14 jours : caisse, service terrain et ordres de réparation, paie, production, budgets, rapports avancés, transactions récurrentes, notifications et automatisation des workflows." },
+    { question: "Que comprend l'essai de 14 jours ?", answer: "L'essai comprend toute l'offre Olympus pendant 14 jours : caisse, service terrain et ordres de réparation, production, budgets, rapports avancés, transactions récurrentes, notifications et automatisation des workflows." },
     { question: "Que se passe-t-il à la fin de l'essai ?", answer: "Nous vous aiderons à choisir l'offre adaptée à votre équipe. Vous pouvez continuer avec une offre payante ou parler avec nous de la suite avant le début de la facturation." },
     { question: "Comment fonctionne la facturation annuelle ?", answer: "La facturation annuelle est calculée sur 10 mois : deux mois sont donc offerts par rapport au paiement mensuel. Tarifs hors taxes." },
-    { question: "Comment fonctionne la mise en route ?", answer: "Les offres annuelles incluent la mise en route et la migration des données depuis Excel, QuickBooks ou Odoo. Pour les offres mensuelles, la mise en route est chiffrée avec votre configuration." },
+    { question: "Comment fonctionne la mise en route ?", answer: "La mise en route et la migration des données depuis Excel, QuickBooks ou Odoo sont disponibles sur toutes les offres et chiffrées avec votre configuration." },
     { question: "Pouvons-nous changer d'offre ?", answer: "Oui. Contactez-nous quand votre équipe ou votre façon de travailler évolue et nous vous aiderons à passer à la bonne offre." },
     { question: "Le déploiement sur site est-il disponible ?", answer: "Les options cloud ou sur site peuvent être étudiées avec l'équipe Helixium. Contactez-nous pour parler de votre environnement et de vos besoins." },
     { question: "Qu'en est-il des taxes locales et de la facturation électronique ?", answer: "L'intégration de la facturation électronique locale est sur notre feuille de route. Contactez-nous avant achat pour discuter de votre marché et de vos besoins." }

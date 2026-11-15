@@ -129,7 +129,7 @@ Disposition: softened the venue copy to describe a shared fan-facing prediction 
 
 An independent read-only pricing review found one important finding: visible Elysium cards carried “From” semantics while JSON-LD Offer names did not. It also checked the five market tables, annual 10x math, included-user and extra-user policy, monthly/annual onboarding copy, 10-user Olympus savings comparison, localized Arabic/French strings, absence of stale prices or 5/20-user defaults, and neutral e-invoicing wording.
 
-Disposition: added localized “from” semantics to monthly and annual Elysium Offer names, rebuilt, reran lint, and recaptured the evidence. The default rendered state keeps monthly onboarding quoted; annual onboarding is supplied by the billing toggle.
+Disposition: added localized “from” semantics to monthly and annual Elysium Offer names, rebuilt, reran lint, and recaptured the evidence. The current rendered state quotes onboarding and data migration on both monthly and annual cycles.
 
 Evidence: `build-pricing-approved.log`, `lint-pricing-approved.log`, `lighthouse-home-mobile-pricing-approved.json`, `lighthouse-plans-mobile-pricing-approved.json`, `lighthouse-compare-mobile-pricing-approved.json`, and the `pricing-approved-*.png` captures.
 
@@ -171,3 +171,22 @@ Findings and dispositions:
 - P3: homepage copy existed in two sources. Resolved by removing unused `homeTitle` and `homeLead` fields from the shared translations.
 
 The review verified that Pricing preserves the plan grid, savings calculator, five-step automation content, and localized routes. Final build, lint, and screenshot evidence were recaptured after fixes.
+
+## Final plans, navigation, and favicon review
+
+One fresh independent read-only review covered the final diff for the three locales, bundle placement, Coming soon treatment, comparison cleanup, onboarding/trial FAQ and JSON-LD, Products navigation behavior, RTL, accessibility, and favicon metadata/assets. No files were edited; no CRUX, AutoSDE, or push was run.
+
+Findings and dispositions:
+
+- Workflow automation remains in Olympus because Elysium inherits Olympus; this is an explicit open tier-hierarchy question, not silently changed.
+- Odoo Standard is the only comparison competitor because it is the only cited published price; QuickBooks and Zoho comparison rows/source links were removed.
+- Payroll is removed from Olympus and the 14-day trial FAQ, shown as Coming soon in Elysium/module coverage, and retained only in the separately requested ERP/homepage/module-list mentions.
+- Onboarding and Excel/QuickBooks/Odoo migration are quoted on every plan in en/ar/fr; annual “two months free” remains only the billing discount.
+- SiteHeader Products closes on outside pointer/touch, Escape, focus-out, and selection for desktop/mobile; localized labels and aria-expanded/controls remain intact.
+- The favicon ICO contains 16/32/48 entries; 32px and 180px PNGs use the supplied official icon with a white rounded backing; unfaithful SVG metadata/file was removed.
+
+Final evidence: `build-final.log`, `lint-final.log`, `translations-final.log`, `ux-proof.log`, `product-menu-red-first.log`, `free-wording-scan-final.txt`, the plans locale screenshots, and favicon before/after captures. All final lanes passed.
+
+## Final navigation follow-up
+
+The follow-up review of the working-tree diff found one important Products-menu edge case: the document pointer handler could close `mobileOpen` on a hamburger pointerdown, then the button click could toggle the mobile menu back open. The final fix exempts `.menu-button` from outside dismissal and clears `openMenu` in the hamburger click handler (`components/SiteHeader.tsx`). The final local Playwright proof covers desktop and mobile Products dismissal by outside pointer, Escape, focus-out, item selection, and hamburger interaction in English, Arabic, and French. No remaining findings were reported after the targeted recheck.

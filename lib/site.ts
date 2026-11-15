@@ -68,9 +68,9 @@ const seo: Record<string, Record<Locale, SeoCopy>> = {
     fr: { title: "Tarifs : Helixium ERP, MatchPulse et logiciel sur mesure | Helixium Solutions", description: "Découvrez les offres publiées de Helixium ERP, puis MatchPulse et les agents IA et logiciels sur mesure chiffrés pour votre équipe." }
   },
   compare: {
-    en: { title: "Odoo alternative for Lebanon and the Gulf", description: "Compare Helixium ERP with Odoo, QuickBooks Online, and Zoho Books on pricing model, languages, field service, POS, deployment, and approval steps." },
-    ar: { title: "بديل Odoo في لبنان والخليج", description: "قارن Helixium ERP مع Odoo وQuickBooks Online وZoho Books في نموذج التسعير واللغات والخدمة الميدانية ونقاط البيع." },
-    fr: { title: "Alternative à Odoo au Liban et dans le Golfe", description: "Comparez Helixium ERP à Odoo, QuickBooks Online et Zoho Books sur le modèle tarifaire, les langues, le service terrain et la caisse." }
+    en: { title: "Odoo alternative for Lebanon and the Gulf", description: "Compare Helixium ERP with Odoo on pricing model, languages, field service, POS, deployment, and approval steps." },
+    ar: { title: "بديل Odoo في لبنان والخليج", description: "قارن Helixium ERP مع Odoo في نموذج التسعير واللغات والخدمة الميدانية ونقاط البيع." },
+    fr: { title: "Alternative à Odoo au Liban et dans le Golfe", description: "Comparez Helixium ERP à Odoo sur le modèle tarifaire, les langues, le service terrain et la caisse." }
   },
   solutions: {
     en: { title: "Agentic AI and custom software solutions", description: "Explore Helixium agentic AI workflows and custom software portfolio work for operational teams." },
@@ -115,7 +115,7 @@ export function localizedMetadata(locale: string, path: string, key: keyof typeo
     },
     openGraph: { title: current.title, description: current.description, url: `https://www.helixiumsolutions.com${canonical}`, type: "website" as const, siteName: "Helixium Solutions", images: [{ url: ogImage, width: 1200, height: 630, alt: current.title }] },
     twitter: { card: "summary_large_image" as const, title: current.title, description: current.description, images: [ogImage] },
-    icons: { icon: [{ url: "/favicon.ico", sizes: "16x16 32x32 48x48", type: "image/x-icon" }, { url: "/favicon.svg", type: "image/svg+xml" }, { url: "/media/brand/favicon.png", sizes: "32x32", type: "image/png" }], apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }] }
+    icons: { icon: [{ url: "/favicon.ico", sizes: "16x16 32x32 48x48", type: "image/x-icon" }, { url: "/media/brand/favicon.png", sizes: "32x32", type: "image/png" }], apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }] }
   };
 }
 

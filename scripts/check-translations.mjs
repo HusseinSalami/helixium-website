@@ -17,7 +17,7 @@ const allowlist = new Set([
   "lb", "ae", "sa", "us", "fr", "monthly", "annual", "odoo.com/pricing",
   "Bassam Salame", "Fatme Assi", "Sahar Baaklini", "Jad Salame",
   "Master of Maintenance", "info@helixiumsolutions.com", "13800 Lyndhurst Street",
-  "Austin, TX 78717", "[O1]", "[Q1]", "[Z1]", "EN", "AR", "FR"
+  "Austin, TX 78717", "[O1]", "EN", "AR", "FR"
 ]);
 
 function fileFor(locale, route) {

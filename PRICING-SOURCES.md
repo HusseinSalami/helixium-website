@@ -4,7 +4,5 @@ Helixium plan and add-on values come from the approved pricing brief for this v3
 
 - Helixium: `lib/pricing.ts`, `lib/plans.ts`, and the ERP source repositories supplied for read-only product verification.
 - O1 Odoo pricing and plan reference: https://www.odoo.com/pricing
-- Q1 QuickBooks Online pricing reference: https://quickbooks.intuit.com/pricing/
-- Z1 Zoho Books pricing reference: https://www.zoho.com/books/pricing/
 
-Competitor comparison cells are intentionally marked `Check` where edition, market, or configuration-specific evidence was not supplied. The page does not infer competitor limitations.
+The site comparison keeps Odoo Standard as the only competitor benchmark because its published list price is the cited $24/user/month baseline. Other products are not shown in the pricing comparison because this phase has no comparable published price evidence for them.

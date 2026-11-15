@@ -215,8 +215,8 @@ html[dir="rtl"] .process-step:not(:last-child)::after { content: "←"; }
 .pricing-addons span { color: var(--mist); font-size: .82rem; text-align: end; }
 .pricing-market-note { margin: 15px 0 0; color: #6b59af; font-size: .82rem; }
 .pricing-footnote { margin-top: 17px; font-size: .75rem; }
-.pricing-source { margin-top: 15px; font-size: .78rem; }
-.pricing-source a { color: #4d65c7; text-decoration: underline; text-underline-offset: 2px; }
+.pricing-source { max-width: var(--content-max); margin-top: 15px; font-size: .75rem; line-height: 1.65; overflow-wrap: anywhere; }
+.pricing-source a, .pricing-footnote a { color: #4d65c7; text-decoration: underline; text-underline-offset: 2px; }
 
 .market-pricing { display: grid; grid-template-columns: 1fr 260px; gap: 20px; align-items: end; padding: 30px; }
 .market-pricing h2 { margin: 10px 0; font-size: 1.8rem; }
@@ -239,6 +239,8 @@ html[dir="rtl"] .process-step:not(:last-child)::after { content: "←"; }
 .savings-compare b { display: block; margin-top: 5px; color: #fff; font-size: 1rem; }
 .savings-compare small, .savings-result small { display: block; color: #9ea2af; font-size: .7rem; }
 .savings-result small { margin-top: 24px; }
+.savings-footnote { line-height: 1.6; overflow-wrap: anywhere; }
+.savings-footnote a { color: #9ce7df; text-decoration: underline; text-underline-offset: 2px; }
 
 .matrix-wrap, .compare-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 22px; background: #fff; box-shadow: 0 16px 50px rgba(20,22,31,.06); }
 .matrix { width: 100%; min-width: 680px; border-collapse: collapse; font-size: .82rem; }

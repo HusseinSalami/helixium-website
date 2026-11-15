@@ -15,7 +15,7 @@ Canonical host: `https://www.helixiumsolutions.com`. Every page emits canonical,
 | `/erp/field-service/` | field service management software | repair order software, dispatch software | EN/AR/FR |
 | `/matchpulse/` | match prediction and leaderboard software | match-day predictions, private leaderboards | EN/AR/FR; quoted per venue |
 | `/plans/` | ERP pricing and plans | Pantheon, Olympus, Elysium, ERP Lebanon pricing | Market selector, monthly/annual toggle, tax-exclusive prices, and neutral local-integration wording where applicable |
-| `/compare/` | Odoo alternative for Lebanon and the Gulf | QuickBooks Online alternative, Zoho Books alternative, Arabic ERP | EN/AR/FR; competitor cells stay Check unless source-backed |
+| `/compare/` | Odoo alternative for Lebanon and the Gulf | Arabic ERP, field service ERP, POS ERP | EN/AR/FR; Odoo is the only cited competitor comparison |
 | `/solutions/agentic-ai/` | custom AI agents | human approval AI, audit trail | EN/AR/FR; claims to verify |
 | `/solutions/custom-software/` | custom software development | e-commerce, POS software, digital products | EN/AR/FR |
 | `/about/` | Helixium Solutions | business software company, شركة برمجيات | EN/AR/FR |
