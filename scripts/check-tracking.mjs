@@ -1,16 +1,19 @@
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
 
 const trackingConfig = readFileSync("lib/tracking.ts", "utf8");
-const builtHome = readFileSync("out/index.html", "utf8");
 const trackingScripts = readFileSync("components/TrackingScripts.tsx", "utf8");
 const trackingRuntime = readFileSync("components/Tracking.tsx", "utf8");
 const forms = readFileSync("components/Forms.tsx", "utf8");
 
-if (!/GOOGLE_ADS_ID\s*=\s*""/.test(trackingConfig) || !/GA4_MEASUREMENT_ID\s*=\s*""/.test(trackingConfig)) {
-  throw new Error("Tracking IDs must remain empty in the committed config.");
+if (!/GOOGLE_ADS_ID\s*=\s*"AW-18240355516"/.test(trackingConfig)) {
+  throw new Error("The supplied Google Ads ID must be present in the tracking config.");
 }
-if (/googletagmanager/i.test(builtHome)) {
-  throw new Error("Empty tracking IDs must not render a Google tag reference.");
+if (!/GA4_MEASUREMENT_ID\s*=\s*"G-KY0KG4HYVR"/.test(trackingConfig) || /GTM-[A-Z0-9]+/.test(trackingConfig)) {
+  throw new Error("The supplied GA4 ID must be present and a GTM container must not be configured.");
+}
+if (!/erpTrial:\s*"",\s*demoBooking:\s*"",\s*contactForm:\s*"",\s*matchPulseDemo:\s*""/.test(trackingConfig)) {
+  throw new Error("Ads conversion send_to labels must remain empty until conversion actions exist.");
 }
 if (trackingScripts.indexOf('gtag("consent", "default"') > trackingScripts.indexOf("document.head.appendChild(helixiumGoogleTag)")) {
   throw new Error("Consent default must appear before the Google tag source.");
@@ -29,13 +32,78 @@ if (!forms.includes('trackConversion("contactForm"') || !forms.includes("respons
 }
 
 const dummyIds = trackingConfig
-  .replace('GOOGLE_ADS_ID = "";', 'GOOGLE_ADS_ID = "AW-TEST";')
-  .replace('GA4_MEASUREMENT_ID = "";', 'GA4_MEASUREMENT_ID = "G-TEST";');
+  .replace('GOOGLE_ADS_ID = "AW-18240355516";', 'GOOGLE_ADS_ID = "AW-TEST";')
+  .replace('GA4_MEASUREMENT_ID = "G-KY0KG4HYVR";', 'GA4_MEASUREMENT_ID = "G-TEST";');
 if (!dummyIds.includes('GOOGLE_ADS_ID = "AW-TEST"') || !dummyIds.includes('GA4_MEASUREMENT_ID = "G-TEST"')) {
   throw new Error("Dummy-ID check setup failed.");
 }
 if (!trackingScripts.includes("trackingEnabled") || !trackingScripts.includes("primaryId")) {
   throw new Error("Tracking script loading is not ID-gated.");
 }
+if ((trackingScripts.match(/document\.createElement/g) || []).length !== 1) {
+  throw new Error("The tracking source must create exactly one runtime gtag.js script.");
+}
 
-console.log("Tracking checks passed: empty IDs suppress the tag, consent precedes loading, dummy IDs are checkable, and conversions are wired.");
+function htmlFiles(directory) {
+  return readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
+    const path = join(directory, entry.name);
+    if (entry.isDirectory()) return htmlFiles(path);
+    return entry.name.endsWith(".html") ? [path] : [];
+  });
+}
+
+const expectedTagUrl = "googletagmanager.com/gtag/js?id=G-KY0KG4HYVR";
+const consentMarker = 'gtag(\\"consent\\", \\"default\\"';
+const tagMarker = expectedTagUrl;
+for (const htmlPath of htmlFiles("out")) {
+  if (/(^|\/)404(?:\/|\.html$)/.test(htmlPath.replaceAll("\\", "/"))) continue;
+  const html = readFileSync(htmlPath, "utf8");
+  if (!html.includes(expectedTagUrl)) {
+    throw new Error(`GA4 tag is missing from generated route: ${htmlPath}`);
+  }
+  if (!html.includes("AW-18240355516") || !html.includes("G-KY0KG4HYVR")) {
+    throw new Error(`Both configured IDs must be present in generated route config: ${htmlPath}`);
+  }
+  if (html.includes("GTM-")) {
+    throw new Error(`GTM identifiers leaked into generated route: ${htmlPath}`);
+  }
+  if (/googletagmanager\.com\/gtag\/js\?id=(?!G-KY0KG4HYVR)[^"\\< ]+/.test(html)) {
+    throw new Error(`Unexpected Google tag identifier in generated route: ${htmlPath}`);
+  }
+  const configMarker = 'gtag(\\"config\\", \\"';
+  const tagSourceMarker = 'helixiumGoogleTag.src = \\"';
+  const trackingBlocks = [...html.matchAll(/<script[^>]*>([\s\S]*?)<\/script>/g)]
+    .map((match) => match[1])
+    .filter((body) => body.includes("helixiumGoogleTag") && body.includes(configMarker) && body.includes(tagSourceMarker) && body.includes(consentMarker));
+  if (!trackingBlocks.length) {
+    throw new Error(`Generated tracking script is missing: ${htmlPath}`);
+  }
+  const signatures = trackingBlocks.map((body) => {
+    const configIds = body.split(configMarker).slice(1).map((value) => value.split('\\"', 1)[0]);
+    const tagSources = body.split(tagSourceMarker).slice(1).map((value) => value.split('\\"', 1)[0]);
+    return {
+      configIds,
+      tagSources,
+      createCount: body.split('document.createElement(\\"script\\")').length - 1,
+      consentBeforeTag: body.indexOf(consentMarker) < body.indexOf(tagMarker)
+    };
+  });
+  const uniqueSignatures = new Set(signatures.map((signature) => JSON.stringify(signature)));
+  if (uniqueSignatures.size !== 1) {
+    throw new Error(`Generated tracking payloads disagree: ${htmlPath}`);
+  }
+  const signature = signatures[0];
+  if (
+    signature.configIds.length !== 2 ||
+    signature.configIds[0] !== "G-KY0KG4HYVR" ||
+    signature.configIds[1] !== "AW-18240355516" ||
+    signature.tagSources.length !== 1 ||
+    signature.tagSources[0] !== "https://www.googletagmanager.com/gtag/js?id=G-KY0KG4HYVR" ||
+    signature.createCount !== 1 ||
+    !signature.consentBeforeTag
+  ) {
+    throw new Error(`Generated tracking config or consent ordering is invalid: ${htmlPath}`);
+  }
+}
+
+console.log("Tracking checks passed: one GA4 tag load, both Ads and GA4 configs, consent ordering across generated routes, empty send_to values, dummy IDs, and conversions are wired.");

@@ -1,5 +1,5 @@
-export const GOOGLE_ADS_ID = "";
-export const GA4_MEASUREMENT_ID = "";
+export const GOOGLE_ADS_ID = "AW-18240355516";
+export const GA4_MEASUREMENT_ID = "G-KY0KG4HYVR";
 export const GOOGLE_SITE_VERIFICATION = "";
 
 export const conversionSendTo = {
