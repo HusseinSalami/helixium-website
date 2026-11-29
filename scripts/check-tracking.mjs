@@ -43,8 +43,11 @@ if (!trackingRuntime.includes("utm_source") || !trackingRuntime.includes("gclid"
 if (!trackingRuntime.includes("sign_up") || !trackingRuntime.includes("generate_lead")) {
   throw new Error("Required GA4 conversion events are not wired.");
 }
-if (!forms.includes('trackConversion("contactForm"') || !forms.includes("response.ok")) {
-  throw new Error("Contact conversion must fire only after a successful response.");
+if (
+  !/if \(!response\.ok\) throw new Error\("Contact form request failed"\);[\s\S]*trackConversion\("contactForm", \{ method: "contact_form", interest: selectedInterest \}\)/.test(forms) ||
+  !/if \(endpointUrl\.origin !== window\.location\.origin\) return;[\s\S]*event\.preventDefault\(\);/.test(forms)
+) {
+  throw new Error("Contact conversion must be success-only, non-PII, and preserve cross-origin native POST behavior.");
 }
 
 const dummyIds = trackingConfig
