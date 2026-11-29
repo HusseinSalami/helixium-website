@@ -39,7 +39,7 @@ export function trackConversion(name: ConversionName, params: Record<string, str
   const sendToLabel = conversionSendTo[name];
   if (GOOGLE_ADS_ID && sendToLabel) {
     window.gtag("event", "conversion", {
-      send_to: `${GOOGLE_ADS_ID}/${sendToLabel}`,
+      send_to: sendToLabel,
       ...params
     });
   }

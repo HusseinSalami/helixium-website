@@ -12,8 +12,24 @@ if (!/GOOGLE_ADS_ID\s*=\s*"AW-18240355516"/.test(trackingConfig)) {
 if (!/GA4_MEASUREMENT_ID\s*=\s*"G-KY0KG4HYVR"/.test(trackingConfig) || /GTM-[A-Z0-9]+/.test(trackingConfig)) {
   throw new Error("The supplied GA4 ID must be present and a GTM container must not be configured.");
 }
-if (!/erpTrial:\s*"",\s*demoBooking:\s*"",\s*contactForm:\s*"",\s*matchPulseDemo:\s*""/.test(trackingConfig)) {
-  throw new Error("Ads conversion send_to labels must remain empty until conversion actions exist.");
+const conversionBlock = trackingConfig.match(/export const conversionSendTo = \{([\s\S]*?)\} as const;/)?.[1];
+const conversionEntries = conversionBlock
+  ? [...conversionBlock.matchAll(/^\s*(\w+):\s*"([^"]*)",?\s*$/gm)].map((match) => [match[1], match[2]])
+  : [];
+const expectedConversions = {
+  erpTrial: "AW-18240355516/k_8aCJTcx8EdELz51vlD",
+  demoBooking: "AW-18240355516/No7rCJfc8EdELz51vlD",
+  contactForm: "AW-18240355516/DyvGCJrcx8EdELz51vlD",
+  matchPulseDemo: "AW-18240355516/No7rCJfc8EdELz51vlD"
+};
+if (
+  conversionEntries.length !== Object.keys(expectedConversions).length ||
+  JSON.stringify(Object.fromEntries(conversionEntries)) !== JSON.stringify(expectedConversions)
+) {
+  throw new Error("The configured Ads conversion send_to labels do not match the supplied actions.");
+}
+if (!trackingRuntime.includes("send_to: sendToLabel") || trackingRuntime.includes("${GOOGLE_ADS_ID}/${sendToLabel}")) {
+  throw new Error("Ads conversions must emit the configured full send_to value without prefixing the Ads ID.");
 }
 if (trackingScripts.indexOf('gtag("consent", "default"') > trackingScripts.indexOf("document.head.appendChild(helixiumGoogleTag)")) {
   throw new Error("Consent default must appear before the Google tag source.");
@@ -106,4 +122,4 @@ for (const htmlPath of htmlFiles("out")) {
   }
 }
 
-console.log("Tracking checks passed: one GA4 tag load, both Ads and GA4 configs, consent ordering across generated routes, empty send_to values, dummy IDs, and conversions are wired.");
+console.log("Tracking checks passed: one GA4 tag load, both Ads and GA4 configs, consent ordering across generated routes, all three supplied conversion send_to values, dummy IDs, and conversions are wired.");

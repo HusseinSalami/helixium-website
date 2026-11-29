@@ -3,10 +3,10 @@ export const GA4_MEASUREMENT_ID = "G-KY0KG4HYVR";
 export const GOOGLE_SITE_VERIFICATION = "";
 
 export const conversionSendTo = {
-  erpTrial: "",
-  demoBooking: "",
-  contactForm: "",
-  matchPulseDemo: ""
+  erpTrial: "AW-18240355516/k_8aCJTcx8EdELz51vlD",
+  demoBooking: "AW-18240355516/No7rCJfc8EdELz51vlD",
+  contactForm: "AW-18240355516/DyvGCJrcx8EdELz51vlD",
+  matchPulseDemo: "AW-18240355516/No7rCJfc8EdELz51vlD"
 } as const;
 
 export const GOOGLE_LINKER_DOMAINS = [
