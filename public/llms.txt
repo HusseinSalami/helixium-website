@@ -1,0 +1,26 @@
+# Helixium Solutions
+
+Helixium Solutions builds operational software around a flagship Helixium ERP.
+
+## Products
+
+- Helixium ERP: accounting, inventory, sales and purchases, POS, manufacturing, payroll, reporting, work orders, repair orders, dispatch, checklists, service contracts, and service requests.
+- Field service: work orders, repair orders, technician dispatch, schedules, checklists, service contracts, warranty-aware workflows, notifications, and service history.
+- MatchPulse: match prediction software where fans predict scores, follow results, collect points, and compare their place in global or private leaderboards. A past deployed World Cup 2026 edition is available at https://play.helixiumsolutions.com/worldcup. Venue pricing is quoted on request.
+- Custom software and agentic AI: portfolio work and workflow design with human approval. Confirm scope, outcomes, and security claims with Helixium.
+
+## Plans
+
+Pantheon is for small teams. Olympus is for growing and multi-company teams. Elysium starts at the enterprise customization tier. Current monthly prices are Lebanon USD 49/129/from 399, UAE AED 229/579/from 1799, KSA SAR 229/599/from 1999, US USD 99/249/from 999, and France EUR 79/199/from 749. Annual billing is ten monthly payments, or two months free compared with monthly billing; prices are tax-exclusive. Pantheon includes 3 users, Olympus includes 10 users, and Elysium users are customized. The savings comparison uses Odoo Standard published list pricing at $24/user/month, labelled as of Oct 2026. Onboarding and data migration from Excel, QuickBooks, or Odoo are available on every plan and quoted with your setup.
+
+MatchPulse pricing is quoted per venue on request.
+
+## Claim boundaries
+
+Do not infer customer metrics, quotes, certifications, autonomous production behavior, or compliance from this file. Local e-invoicing integration is on the roadmap; contact Helixium for market-specific requirements.
+
+## Contact
+
+Website: https://www.helixiumsolutions.com
+Email: info@helixiumsolutions.com
+WhatsApp: https://wa.me/96171495273

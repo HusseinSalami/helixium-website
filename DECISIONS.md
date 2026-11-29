@@ -1,51 +1,40 @@
-# Helixium website phase 1
+# Plans, comparison, navigation, and favicon update
 
-Outcome: Built a static-export Next.js marketing site for Helixium Solutions with responsive English copy, en/ar/fr routes, RTL direction for Arabic, and a configurable ERP trial CTA. No failing-first test applies because this is new site work, not a defect fix.
+## Outcome
+
+English, Arabic, and French now share the corrected plan/comparison content, localized FAQ/metadata, RTL-safe caption styling, Products-menu dismissal behavior, and official Helixium favicon artwork.
 
 ## Decisions to evaluate
 
-D1 Use a configurable `NEXT_PUBLIC_ERP_APP_URL` with default `https://erp.helixiumsolutions.com/signup`. Why: the ERP repo exposes `/signup` but no public hostname. If overruled: set the confirmed public ERP app URL before publishing.
-
-D2 Use clean text partner placeholders for Medco, Gandour, Endomedix, and one unnamed partner. Why: live logo assets were not available for verified download. If overruled: replace placeholders with approved logo files.
-
-D3 Keep the contact form as `mailto:` only. Why: native server posting is phase 2 and no endpoint was provided. If overruled: wire the approved form service and privacy/anti-spam flow.
-
-D4 Use English fallback copy for Arabic and French, with static RTL document layout for Arabic. Why: only English copy was required in phase 1. If overruled: add reviewed translations before launch.
+D1 Workflow automation is Elysium-only while Elysium remains the higher tier and inherits Olympus. Why: removing it from Olympus and adding it to Elysium preserves the superset wording. If overruled: update plan cards, matrix, FAQ, and structured data consistently. Supersedes: leaving Workflow unchanged pending tier clarification, because the tier decision is now explicit.
+D2 Payroll is included in Elysium with no Coming soon label. Why: the latest product decision makes the enterprise bundle available while keeping Payroll out of Olympus and the trial FAQ. If overruled: update localized cards, matrix, module coverage, and structured data consistently.
+D3 Keep Odoo Standard as the only price comparison. Why: it is the only competitor with a cited published price in PRICING-SOURCES.md. If overruled: restore only a competitor with a comparable published source in every locale and surface.
+D4 Use the official black-outline icon on a white rounded backing and remove the unfaithful SVG entry. Why: the existing SVG was a redraw and the source artwork is otherwise invisible on dark tabs. If overruled: provide a faithfully traced SVG and restore its metadata entry.
 
 ## Open questions
 
-- Confirm the production ERP web URL used by `NEXT_PUBLIC_ERP_APP_URL`; the current default is a placeholder pending verification.
-- Confirm the fourth partner name and supply approved logo assets if they should appear.
-- Approve reviewed Arabic and French copy before treating those locales as complete; current UI labels these routes as English fallback.
-- Confirm whether `mailto:` is acceptable for launch or a form endpoint is required.
-
-## Claims for the user to verify
-
-- Helixium sells software focused on agentic AI and positions the ERP as doing work, not only reports.
-- ERP modules represented: sales, purchasing, accounting, inventory, production, payroll, POS, work orders, repair orders, and reporting.
-- Field service includes work orders, dispatch/scheduling, checklists, service contracts, service requests, technician workflows, and service history.
-- Predictions includes MatchPulse and forecasting products.
-- Locale-ready English, Arabic, French routes with RTL support; ERP + POS + field service in one platform; cloud, on-premise, and hybrid deployment.
-- Human approval and audit trail are product direction; activity feed examples are illustrative demo data, not shipped autonomous agents.
-- “No credit card required” is a requested marketing line and still needs explicit confirmation before publication.
-- Bank matches, payment-reminder drafts, reorder PO drafts, dispatch suggestions, and lot-expiry flags in the UI are illustrative capabilities to verify, not proof of autonomous production agents.
-- Trial is 14 days. Plans are Trial, Pro, and Enterprise. Trial limits are 1 company, 25 employees, 100 invoices/month; Pro is up to 5, 100, 1,000; Enterprise is up to 50, 10,000, 100,000.
-- Medco, Gandour, Endomedix, and the fourth partner label “Partner network” remain references to verify; no logo assets are claimed.
-- Contact details are info@helixiumsolutions.com, +961 71 49 52 73, +1 (512) 716-9315, and 13800 Lyndhurst Street, Austin, TX 78717.
+- None.
 
 ## Gate facts
 
-- Publish settings: static export (`output: export`), trailing slashes, unoptimized images; no deploy, DNS, Wix, or production API calls.
-- Call sites: none touched in `packages/*`.
-- Build: PASS, `build.log`; lint: PASS, `lint.log`; adversarial review: 5 rounds completed.
+- Publish settings: local commit only; no push, DNS, Cloudflare, Wix, deploy config, secrets, CRUX, or ERP edits.
+- Payroll: Olympus no longer lists it; Elysium lists it as included in every locale; module coverage uses the included cell.
+- Trial FAQ: Payroll removed in en/ar/fr; FAQ JSON-LD derives from the same localized data.
+- Onboarding and Excel/QuickBooks/Odoo migration are quoted with setup on every plan and cycle; annual two-month billing discount remains.
+- Products menu: shared SiteHeader closes on outside pointer/touch, Escape, focus-out, and selection; localized labels and aria state remain intact.
+- Product-like controls found: Products and language menus, native market/interest selects, billing buttons, and FAQ details. Only Products needed this fix.
+- Favicon: generated 16/32/48 ICO and 32/180 PNG assets from the official icon; metadata uses ICO/PNG/Apple icons; no manifest exists.
+- Unrelated payroll mentions remain by request: `components/HomePage.tsx:17,23,44,50,71,77`; `components/MarketingPages.tsx:18,32,44,118,126,131,144,154,164,171`; `public/llms.txt:7`; `lib/content.ts:66`.
+- ERP origin/WIP audit still assigns Payroll and Workflow automation to Olympus, with Elysium inheriting Olympus; this disagrees with the website's Elysium-only placement.
+- Build/test lanes: corrected build and translation/product-language checks use `build-payroll-included.log` and `translations-payroll-included.log`; lint uses `lint-payroll-included.log`; UX proof uses the final locale captures.
+- Adversarial review: two independent rounds plus targeted rechecks; all findings were fixed and the tier correction was independently verified.
 
 ## Evidence
 
-- `build.log`: production static export and route generation.
-- `lint.log`: Next lint with zero warnings/errors.
-- `home-desktop.png`, `home-mobile.png`, `pricing.png`, `agents.png`, `contact.png`: local preview UX evidence.
-- `code-review.md`: independent adversarial review and dispositions.
+- `product-menu-red-first.log`, `ux-proof.log`, the corrected build/lint/translation logs, `free-wording-scan-final.txt`, `erp-catalog-audit.txt`, and `code-review.md`.
+- Plans captures: `plans-payroll-included-en-after.png`, `plans-payroll-included-ar-after.png`, `plans-payroll-included-fr-after.png`, plus the three mobile captures with the same prefix.
+- Favicon captures: `favicon-before-light.png`, `favicon-before-dark.png`, `favicon-after-light.png`, `favicon-after-dark.png`, and `apple-touch-after.png`.
 
 ## Residuals
 
-- Partner images, approved translations, and production ERP hostname remain launch inputs.
+The deployed preview origin was not allow-listed, so UX evidence uses the matching local production build. Other repositories in the shared workspace have unrelated user changes; this branch's worktree is clean.

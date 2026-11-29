@@ -1,26 +1,16 @@
 import Link from "next/link";
-import { erpUrl, localizedPath } from "../lib/site";
+import Image from "next/image";
+import { erpSignInUrl, erpUrl, localizedPath, whatsappUrl } from "../lib/site";
+import { CookieSettingsButton } from "./Tracking";
 
 export function SiteFooter({ locale = "en" }: { locale?: string }) {
-  return (
-    <footer className="site-footer">
-      <div className="shell">
-        <div className="footer-grid">
-          <div>
-            <Link className="brand" href={localizedPath(locale, "/")}><span className="brand-mark" aria-hidden="true">H</span><span className="brand-copy">Helixium Solutions</span></Link>
-            <p className="footer-copy">Software that turns operational signals into the next approved action.</p>
-          </div>
-          <div>
-            <h2 className="footer-heading">Explore</h2>
-            <div className="footer-links"><Link href={localizedPath(locale, "/products/")}>Products</Link><Link href={localizedPath(locale, "/agents/")}>How agents work</Link><Link href={localizedPath(locale, "/pricing/")}>Pricing</Link><Link href={localizedPath(locale, "/about/")}>About</Link></div>
-          </div>
-          <div>
-            <h2 className="footer-heading">Talk to us</h2>
-            <div className="footer-links"><a href="mailto:info@helixiumsolutions.com">info@helixiumsolutions.com</a><a href="tel:+96171495273">+961 71 49 52 73</a><a href="tel:+15127169315">+1 (512) 716-9315</a><span>13800 Lyndhurst Street<br />Austin, TX 78717</span><a href={erpUrl}>Start a free trial ↗</a></div>
-          </div>
-        </div>
-        <div className="footer-bottom"><span>© 2026 Helixium Solutions. All rights reserved.</span><span>Cloud · on-premise · hybrid</span></div>
-      </div>
-    </footer>
-  );
+  const copy = locale === "ar" ? { desc: "برمجيات أعمال ودودة، وذكاء اصطناعي يتولى العمل المتكرر.", explore: "استكشف", field: "الخدمة الميدانية", match: "MatchPulse", agentic: "الذكاء الاصطناعي الوكيلي", custom: "البرمجيات المخصصة", plans: "الأسعار", compare: "مقارنة", about: "من نحن", contact: "تواصل معنا", signIn: "تسجيل الدخول إلى ERP", talk: "تواصل معنا", trial: "ابدأ تجربة ERP لمدة 14 يوماً", cloud: "سحابي أو محلي", rights: "© 2026 Helixium Solutions. جميع الحقوق محفوظة.", address: "شارع ليندهيرست 13800<br />أوستن، تكساس 78717" } : locale === "fr" ? { desc: "Des logiciels métier conviviaux, avec une IA qui s'occupe des tâches répétitives.", explore: "Explorer", field: "Service terrain", match: "MatchPulse", agentic: "IA agentique", custom: "Logiciel sur mesure", plans: "Tarifs", compare: "Comparer", about: "À propos", contact: "Nous contacter", signIn: "Se connecter à l'ERP", talk: "Nous contacter", trial: "Démarrer l'essai ERP de 14 jours", cloud: "Cloud ou sur site", rights: "© 2026 Helixium Solutions. Tous droits réservés.", address: "13800 Lyndhurst Street<br />Austin, Texas 78717" } : { desc: "Friendly business software, with AI that does the busywork.", explore: "Explore", field: "Field service", match: "MatchPulse", agentic: "Agentic AI", custom: "Custom software", plans: "Pricing", compare: "Compare", about: "About", contact: "Contact", signIn: "Sign in to ERP", talk: "Talk to us", trial: "Start your 14-day ERP trial", cloud: "Cloud or on-premise", rights: "© 2026 Helixium Solutions. All rights reserved.", address: "13800 Lyndhurst Street<br />Austin, TX 78717" };
+  return <footer className="site-footer"><div className="shell">
+    <div className="footer-grid">
+      <div><Link className="brand" href={localizedPath(locale, "/")}><span className="brand-lockup" role="img" aria-label="Helixium Solutions"><Image className="brand-icon" src="/media/brand/helixium-icon.png" alt="" width={256} height={256} /><Image className="brand-wordmark" src="/media/brand/helixium-wordmark.webp" alt="" width={500} height={105} /></span></Link><p className="footer-copy">{copy.desc}</p></div>
+      <div><h2 className="footer-heading">{copy.explore}</h2><div className="footer-links"><Link href={localizedPath(locale, "/erp/")}>ERP</Link><Link href={localizedPath(locale, "/erp/field-service/")}>{copy.field}</Link><Link href={localizedPath(locale, "/matchpulse/")}>{copy.match}</Link><Link href={localizedPath(locale, "/solutions/agentic-ai/")}>{copy.agentic}</Link><Link href={localizedPath(locale, "/solutions/custom-software/")}>{copy.custom}</Link><Link href={localizedPath(locale, "/plans/")}>{copy.plans}</Link><Link href={localizedPath(locale, "/compare/")}>{copy.compare}</Link><Link href={localizedPath(locale, "/about/")}>{copy.about}</Link><Link href={localizedPath(locale, "/contact/")}>{copy.contact}</Link></div></div>
+      <div><h2 className="footer-heading">{copy.talk}</h2><div className="footer-links"><a className="ltr" dir="ltr" href="mailto:info@helixiumsolutions.com">info@helixiumsolutions.com</a><a className="ltr" dir="ltr" href="tel:+96171495273">+961 71 49 52 73</a><a className="ltr" dir="ltr" href="tel:+15127169315">+1 (512) 716-9315</a><a href={whatsappUrl}>WhatsApp</a><span dir="ltr" dangerouslySetInnerHTML={{ __html: copy.address }} /><a href={erpSignInUrl}>{copy.signIn} <span className="ltr" dir="ltr">↗</span></a><a href={erpUrl}>{copy.trial} <span className="ltr" dir="ltr">↗</span></a></div></div>
+    </div>
+    <div className="footer-bottom"><span>{copy.rights}</span><span>{copy.cloud}</span><CookieSettingsButton locale={locale} /></div>
+  </div></footer>;
 }
