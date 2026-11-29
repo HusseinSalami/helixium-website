@@ -4,12 +4,13 @@ import type { Metadata } from "next";
 import "../../globals.css";
 import { SiteLayout } from "../../../components/SiteLayout";
 import { localizedMetadata } from "../../../lib/site";
+import { googleSiteVerification } from "../../../lib/tracking";
 
 export function generateStaticParams() { return [{ locale: "ar" }, { locale: "fr" }]; }
 
 export function generateMetadata({ params }: { params: { locale: string } }): Metadata {
   const locale = ["ar", "fr"].includes(params.locale) ? params.locale : "en";
-  return localizedMetadata(locale, "/", "home");
+  return { ...localizedMetadata(locale, "/", "home"), ...(googleSiteVerification ? { verification: googleSiteVerification } : {}) };
 }
 
 export default function LocaleLayout({ children, params }: { children: ReactNode; params: { locale: string } }) {
