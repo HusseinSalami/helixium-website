@@ -18,9 +18,9 @@ const conversionEntries = conversionBlock
   : [];
 const expectedConversions = {
   erpTrial: "AW-18240355516/k_8aCJTcx8EdELz51vlD",
-  demoBooking: "AW-18240355516/No7rCJfc8EdELz51vlD",
+  demoBooking: "AW-18240355516/No7rCJfcx8EdELz51vlD",
   contactForm: "AW-18240355516/DyvGCJrcx8EdELz51vlD",
-  matchPulseDemo: "AW-18240355516/No7rCJfc8EdELz51vlD"
+  matchPulseDemo: "AW-18240355516/No7rCJfcx8EdELz51vlD"
 };
 if (
   conversionEntries.length !== Object.keys(expectedConversions).length ||
