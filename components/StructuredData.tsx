@@ -8,7 +8,7 @@ export const organizationJsonLd = {
   name: "Helixium Solutions",
   url: "https://www.helixiumsolutions.com",
   logo: "https://www.helixiumsolutions.com/media/brand/helixium-badge.png",
-  contactPoint: [{ "@type": "ContactPoint", email: "info@helixiumsolutions.com", telephone: "+96171495273", contactType: "sales" }],
+  contactPoint: [{ "@type": "ContactPoint", email: "info@helixiumsolutions.com", telephone: "+96170292605", contactType: "sales" }],
   sameAs: []
 };
 

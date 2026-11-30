@@ -3,7 +3,7 @@ import type { Locale } from "./content";
 export const erpUrl = process.env.NEXT_PUBLIC_ERP_APP_URL || "https://erp.helixiumsolutions.com/signup";
 export const erpSignInUrl = (process.env.NEXT_PUBLIC_ERP_APP_URL || "https://erp.helixiumsolutions.com/signup").replace(/\/signup\/?$/, "/login");
 export const bookingUrl = process.env.NEXT_PUBLIC_BOOKING_URL || "";
-export const whatsappUrl = "https://wa.me/96171495273";
+export const whatsappUrl = "https://wa.me/96170292605";
 
 export function localizedPath(locale: string | undefined, path: string) {
   const cleanPath = path.startsWith("/") ? path : `/${path}`;
